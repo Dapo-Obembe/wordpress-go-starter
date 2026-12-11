@@ -1,0 +1,9 @@
+{{define "footer"}}
+<!-- {{with index .Areas "sidebar-1"}}<aside class="widget-area">{{.}}</aside>{{end}} -->
+</main>
+<footer class="site-footer min-h-20 bg-gray-700 text-white">{{.PrivacyLink}}</footer>
+{{template "icon-sprite" .}}
+{{.Footer}}{{.AdminBar}}
+</body>
+</html>
+{{end}}

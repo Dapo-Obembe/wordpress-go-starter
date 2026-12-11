@@ -1,0 +1,30 @@
+.menu-toggle__icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease-in-out;
+}
+
+.menu-toggle__icon--close {
+  opacity: 0;
+}
+
+.menu-toggle--open .menu-toggle__icon--open {
+  opacity: 0;
+}
+
+.menu-toggle--open .menu-toggle__icon--close {
+  opacity: 1;
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 5rem;
+  right: 0;
+  width: 100%;
+  height: calc(100vh - 5rem);
+  overflow-y: auto;
+  padding-inline: 1rem;
+  z-index: 999;
+}

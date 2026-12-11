@@ -1,0 +1,22 @@
+{{template "header" .}}
+<section class="site-section">
+  <div class="container">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      {{range .Posts}}
+      <article id="post-{{.ID}}" class="{{.Class}} bg-gray-100 p-4 md:p-6 rounded-md border border-gray-300">
+        <h2 class="entry-title text-2xl font-bold mb-2 text-blue-600"><a href="{{.Permalink}}">{{.Title}}</a></h2>
+        <div class="entry-content text-sm mb-4">
+          <!-- {{ .AuthorName}} -->
+          {{if .ShowExcerpt}}{{.Excerpt}}{{else}}{{.Content}}{{end}}
+        </div>
+        <a href="{{.Permalink}}" class="text-sm font-semibold uppercase">Continue Reading</a>
+      </article>
+      {{else}}
+      <p>Nothing found.</p>
+      {{end}} 
+    </div>
+    {{.Pagination}}
+  </div>
+
+</section>
+{{template "footer" .}}

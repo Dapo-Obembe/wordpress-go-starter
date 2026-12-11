@@ -1,0 +1,184 @@
+/*
+ * Scroll reveal
+ *
+ * Only active when JS is enabled AND the visitor hasn't asked for reduced
+ * motion. Otherwise everything is simply visible (no-JS / a11y safe).
+ * Animates opacity + transform only (compositor, no layout/paint work).
+ */
+@layer components {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    /* ---- Defaults (zero specificity, easy to override) ---- */
+    :where(
+      .reveal,
+      .reveal-up,
+      .reveal-down,
+      .reveal-left,
+      .reveal-right,
+      .reveal-fade,
+      .reveal-zoom,
+      .reveal-stagger
+    ) {
+      --reveal-x: 0px;
+      --reveal-y: 1.5rem;
+      --reveal-scale: 1;
+      --reveal-duration: 600ms;
+      --reveal-delay: 0ms;
+      --reveal-step: 80ms;
+      --reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    /* ---- Direction variants (where the element starts from) ---- */
+    .reveal-down {
+      --reveal-y: -1.5rem;
+    }
+    .reveal-left {
+      --reveal-x: -2rem;
+      --reveal-y: 0px;
+    }
+    .reveal-right {
+      --reveal-x: 2rem;
+      --reveal-y: 0px;
+    }
+    .reveal-fade {
+      --reveal-y: 0px;
+    }
+    .reveal-zoom {
+      --reveal-y: 0px;
+      --reveal-scale: 0.94;
+    }
+
+    /* ---- Timing helpers ---- */
+    .reveal-fast {
+      --reveal-duration: 350ms;
+    }
+    .reveal-slow {
+      --reveal-duration: 900ms;
+    }
+    .reveal-delay-100 {
+      --reveal-delay: 100ms;
+    }
+    .reveal-delay-200 {
+      --reveal-delay: 200ms;
+    }
+    .reveal-delay-300 {
+      --reveal-delay: 300ms;
+    }
+    .reveal-delay-400 {
+      --reveal-delay: 400ms;
+    }
+    .reveal-delay-500 {
+      --reveal-delay: 500ms;
+    }
+    .reveal-delay-600 {
+      --reveal-delay: 600ms;
+    }
+    .reveal-step-fast {
+      --reveal-step: 50ms;
+    }
+    .reveal-step-slow {
+      --reveal-step: 140ms;
+    }
+
+    /* ---- Hidden state (before scrolled into view) ---- */
+    :is(
+      .reveal,
+      .reveal-up,
+      .reveal-down,
+      .reveal-left,
+      .reveal-right,
+      .reveal-fade,
+      .reveal-zoom
+    ):not(.reveal-stagger),
+    .reveal-stagger > * {
+      opacity: 0;
+    }
+
+    /* ---- Visible state: a one-off animation, nothing lingers after it ends ---- */
+    :is(
+        .reveal,
+        .reveal-up,
+        .reveal-down,
+        .reveal-left,
+        .reveal-right,
+        .reveal-fade,
+        .reveal-zoom
+      ):not(.reveal-stagger).is-visible {
+      opacity: 1;
+      animation: reveal-in var(--reveal-duration) var(--reveal-ease)
+        var(--reveal-delay) backwards;
+    }
+
+    /* Stagger: put the class on a parent (Group, Columns, Grid, Post Template...) */
+    .reveal-stagger.is-visible > * {
+      opacity: 1;
+      animation: reveal-in var(--reveal-duration) var(--reveal-ease)
+        calc(var(--reveal-delay) + var(--reveal-i, 0) * var(--reveal-step))
+        backwards;
+    }
+    .reveal-stagger > :nth-child(1) {
+      --reveal-i: 0;
+    }
+    .reveal-stagger > :nth-child(2) {
+      --reveal-i: 1;
+    }
+    .reveal-stagger > :nth-child(3) {
+      --reveal-i: 2;
+    }
+    .reveal-stagger > :nth-child(4) {
+      --reveal-i: 3;
+    }
+    .reveal-stagger > :nth-child(5) {
+      --reveal-i: 4;
+    }
+    .reveal-stagger > :nth-child(6) {
+      --reveal-i: 5;
+    }
+    .reveal-stagger > :nth-child(7) {
+      --reveal-i: 6;
+    }
+    .reveal-stagger > :nth-child(8) {
+      --reveal-i: 7;
+    }
+    .reveal-stagger > :nth-child(9) {
+      --reveal-i: 8;
+    }
+    .reveal-stagger > :nth-child(10) {
+      --reveal-i: 9;
+    }
+    .reveal-stagger > :nth-child(11) {
+      --reveal-i: 10;
+    }
+    .reveal-stagger > :nth-child(n + 12) {
+      --reveal-i: 11;
+    }
+
+    @keyframes reveal-in {
+      from {
+        opacity: 0;
+        transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
+          scale(var(--reveal-scale));
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+
+/* Keep reveal classes visible and static in editor and pattern previews. */
+.editor-styles-wrapper
+  :is(
+    .reveal,
+    .reveal-up,
+    .reveal-down,
+    .reveal-left,
+    .reveal-right,
+    .reveal-fade,
+    .reveal-zoom,
+    .reveal-stagger
+  ),
+.editor-styles-wrapper .reveal-stagger > * {
+  opacity: 1 !important;
+  animation: none !important;
+}

@@ -1,0 +1,17 @@
+{{define "theme-toggle"}}
+<button 
+	x-data 
+	@click="$store.theme.toggle()" 
+    id="theme-toggle"
+	class="p-2 w-10 h-10 border-0 flex items-center justify-center relative group cursor-pointer" 
+	aria-label="Toggle dark mode"
+>
+	<span x-show="!$store.theme.isDark" class="flex items-center justify-center" x-cloak>
+		{{template "icon" (dict "name" "moon" "class" "size-6 text-slate-600 relative")}}
+	</span>
+
+	<span x-show="$store.theme.isDark" x-cloak>
+		{{template "icon" (dict "name" "sun" "class" "size-6 text-slate-600 dark:text-white relative")}}
+	</span>
+</button>
+{{end}}

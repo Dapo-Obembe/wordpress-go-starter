@@ -1,0 +1,17 @@
+<!-- 
+Single page template file
+
+If you choose to use web/page builder, you will need to modify this.
+-->
+{{template "header" .}}
+<section class="site-section">
+  <div class="container">
+    {{with .Post}}
+    <article id="post-{{.ID}}" class="{{.Class}}">
+      <h1 class="entry-title text-4xl font-bold">{{.Title}}</h1>
+      <div class="entry-content prose max-w-none">{{.Content}}</div>
+    </article>
+    {{end}}
+  </div>
+</section>
+{{template "footer" .}}

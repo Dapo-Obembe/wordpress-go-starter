@@ -1,0 +1,16 @@
+{
+  "slug": "awc-go",
+  "name": "Awc-Go",
+  "version": "1.0.0",
+  "description": "WPGO theme for Alpha Web Consult",
+  "author": "Dapo Obembe",
+  "author_uri": "https://www.dapoobembe.com",
+  "screenshot": "assets/screenshot.png",
+  "menu_locations": [{"id": "primary", "name": "Primary Menu"}],
+  "styles":  [{"handle": "awc-go-style", "src": "assets/dist/app.css"}],
+  "scripts": [
+    {"handle": "awc-go-htmx", "src": "assets/dist/htmx.min.js", "in_footer": true},
+    {"handle": "awc-go-script", "src": "assets/dist/app.js", "deps": ["awc-go-htmx"], "in_footer": true}
+  ],
+  "preload_fonts": ["assets/fonts/mona-1.woff2"]
+}

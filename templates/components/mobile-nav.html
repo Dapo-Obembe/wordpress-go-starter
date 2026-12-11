@@ -1,0 +1,50 @@
+<!-- 
+ Mobile Navigation Template.
+
+ Feel free to make changes however ytou want
+
+ @author Dapo Obembe
+-->
+{{define "mobile-nav"}}
+{{with index .Menus "primary"}}
+<div x-data="mobileMenu" class="relative lg:hidden">
+  <button
+    type="button"
+    class="menu-toggle flex justify-center items-center! z-10000 relative p-0 border-0 w-10 h-10"
+    :class="buttonClass"
+    @click="toggle"
+    :aria-expanded="open"
+    aria-label="Menu Toggle"
+  >
+    {{template "icon" (dict "name" "menu" "class" "menu-toggle__icon menu-toggle__icon--open size-8 text-white")}}
+    {{template "icon" (dict "name" "close" "class" "menu-toggle__icon menu-toggle__icon--close size-8 text-white")}}
+  </button>
+
+  <nav
+    class="mobile-nav w-full bg-blue-600 text-secondary flex flex-col pt-8 dark:bg-slate-800"
+    x-show="open"
+    x-cloak
+    x-transition:enter="transition ease-out duration-400"
+    x-transition:enter-start="translate-x-full"
+    x-transition:enter-end="translate-x-0"
+    x-transition:leave="transition ease-in duration-400"
+    x-transition:leave-start="translate-x-0"
+    x-transition:leave-end="translate-x-full"
+    @click.outside="close"
+    @keydown.escape.window="close"
+  >
+    <ul class="mobile-nav__menu flex flex-col gap-6">
+      {{range .}}
+      <li>
+        <a href="{{.URL}}"{{with .Target}} target="{{.}}" rel="noopener"{{end}}
+           @click="close"
+           class="transition-colors duration-300 ease-in uppercase {{if .Current}}text-red-400 font-semibold{{else}}text-white hover:text-secondary{{end}}">
+          {{.Label}}
+        </a>
+      </li>
+      {{end}}
+    </ul>
+  </nav>
+</div>
+{{end}}
+{{end}}

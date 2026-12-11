@@ -1,0 +1,14 @@
+<!-- Template for Single Post -->
+{{template "header" .}}
+  <section class="site-section">
+    <div class="max-w-4xl mx-auto">
+      {{with .Post}}
+      <article id="post-{{.ID}}" class="{{.Class}}">
+        <h1 class="entry-title font-bold text-5xl mb-4">{{.Title}}</h1>
+        <div class="entry-content prose max-w-none">{{.Content}}</div>
+      </article>
+      {{end}}
+    </div>
+  </section>
+
+{{template "footer" .}}

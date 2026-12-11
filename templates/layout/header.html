@@ -1,0 +1,46 @@
+{{define "header"}}<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{.DocumentTitle}}</title>
+    {{.Head}}
+  </head>
+  <body class="{{.BodyClass}}" x-data="siteRoot">
+    {{.BodyOpen}}
+
+    <!--Global Loading overlay -->
+    <div 
+    x-show="$store.ui.loading" 
+		x-transition:enter="transition-all ease-out duration-500"
+		x-transition:enter-start="opacity-0 scale-x-0"
+		x-transition:enter-end="opacity-100 scale-x-100"
+		class="fixed top-0 left-0 right-0 h-1 bg-red-600 z-[999999] origin-left no-observer"
+    style="display: none;"
+	></div>
+
+    <header class="site-header bg-blue-500 fixed top-0 left-0 right-0 w-full z-9999">
+      <div class="container flex min-h-20 items-center justify-between">
+        {{.CustomLogo}}
+        <p class="site-title">
+          <a href="{{.HomeURL}}" rel="home">{{.SiteName}}</a>
+        </p>
+        {{with index .Menus "primary"}}
+        <nav class="hidden lg:block" aria-label="Primary">
+          <ul class="menu flex gap-4">
+            {{range .}}
+            <li class="menu-item {{if .Current}}text-red-400 current-menu-item{{end}}">
+              <a href="{{.URL}}">{{.Label}}</a>
+            </li>
+            {{end}}
+          </ul>
+        </nav>
+        {{end}}
+        <div class="flex items-center gap-2">
+          {{template "theme-toggle" .}}
+          {{template "mobile-nav" .}}
+        </div>
+      </div>
+    </header>
+    <main id="main" class="site-main min-h-screen pt-10">
+    {{end}}

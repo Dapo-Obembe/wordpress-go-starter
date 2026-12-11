@@ -1,0 +1,14 @@
+<!-- Template for Front-Page -->
+{{template "header" .}}
+  <section class="site-section">
+    <div class="container">
+      {{with .Post}}
+      <article id="post-{{.ID}}" class="{{.Class}}">
+        <h1 class="entry-title font-bold text-5xl">{{.Title}}</h1>
+        <div class="entry-content">{{.Content}}</div>
+      </article>
+      {{end}}
+    </div>
+  </section>
+
+{{template "footer" .}}

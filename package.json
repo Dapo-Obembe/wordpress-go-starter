@@ -1,0 +1,21 @@
+{
+  "name": "awc-go-theme-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n vite,pursae,sync \"vite build --watch --mode development\" \"nodemon --watch templates --watch theme.json --watch assets/dist --ext html,json,css,js --delay 0.5 --signal SIGTERM --exec 'cd ../../.. && exec ./start.sh'\" \"browser-sync start --config bs-config.cjs\"",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "browser-sync": "^3.0.4",
+    "concurrently": "^10.1.0",
+    "nodemon": "^3.1.14",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@alpinejs/csp": "^3.17.6"
+  }
+}
